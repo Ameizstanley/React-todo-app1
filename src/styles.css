@@ -1,0 +1,102 @@
+
+:root{
+	--bg: #0f1724;
+	--card: #0b1220;
+	--muted: #94a3b8;
+	--accent: #06b6d4;
+	--accent-2: #34d399;
+	--danger: #ef4444;
+	--text: #e6eef6;
+}
+
+*{box-sizing:border-box}
+html,body,#root{height:100%}
+body{
+	margin:0;
+	font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+	background: linear-gradient(180deg, #071028 0%, #071b2b 100%);
+	color:var(--text);
+	-webkit-font-smoothing:antialiased;
+	-moz-osx-font-smoothing:grayscale;
+}
+
+#root{
+	max-width:760px;
+	margin:48px auto;
+	padding:28px;
+}
+
+.new-item-form{
+	background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+	padding:16px;
+	border-radius:10px;
+	display:flex;
+	gap:12px;
+	align-items:center;
+	margin-bottom:18px;
+	border:1px solid rgba(255,255,255,0.03);
+}
+
+.form-row{flex:1; display:flex; flex-direction:column}
+.form-row label{font-size:14px; color:var(--muted); margin-bottom:6px}
+
+input[type="text"]{
+	background:transparent;
+	border:1px solid rgba(255,255,255,0.06);
+	padding:10px 12px;
+	border-radius:8px;
+	color:var(--text);
+	outline:none;
+	transition:box-shadow .15s, border-color .15s;
+}
+input[type="text"]:focus{border-color:var(--accent); box-shadow:0 4px 14px rgba(6,182,212,0.08)}
+
+.btn{
+	background:var(--accent-2);
+	color:#042019;
+	border:none;
+	padding:10px 14px;
+	border-radius:8px;
+	cursor:pointer;
+	font-weight:600;
+}
+.btn:hover{filter:brightness(.95)}
+
+.header{font-size:28px; margin:0 0 12px 0; font-weight:700; letter-spacing:-0.3px}
+
+.list{list-style:none; padding:0; margin:0}
+.list li{
+	display:flex;
+	align-items:center;
+	justify-content:space-between;
+	gap:12px;
+	padding:12px 14px;
+	border-radius:8px;
+	background:rgba(255,255,255,0.02);
+	margin-bottom:10px;
+	border:1px solid rgba(255,255,255,0.02);
+}
+.list li label{display:flex; align-items:center; gap:10px; cursor:pointer}
+.list li input[type="checkbox"]{width:18px; height:18px}
+
+/* Strike-through when checked (uses :has, modern browsers) */
+li:has(input[type="checkbox"]:checked){
+	opacity:.7;
+	text-decoration:line-through;
+}
+
+.btn-danger{
+	background:var(--danger);
+	color:white;
+	border:none;
+	padding:8px 10px;
+	border-radius:8px;
+	cursor:pointer;
+}
+.btn-danger:hover{filter:brightness(.95)}
+
+@media (max-width:520px){
+	#root{padding:16px; margin:28px 12px}
+	.new-item-form{flex-direction:column; align-items:stretch}
+}
+
